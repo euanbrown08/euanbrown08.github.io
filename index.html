@@ -144,6 +144,40 @@
     color: var(--accent); border: 1px solid var(--accent); border-radius: 20px; padding: 1px 9px;
   }
 
+  /* stock pitch */
+  .pitch { display: grid; grid-template-columns: 1.1fr 1fr; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+  .pitch .cover { display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 20px; background: var(--paper-2); border-right: 1px solid var(--rule); }
+  .pitch .cover button { border: 0; padding: 0; background: none; cursor: zoom-in; display: block; }
+  .pitch .cover img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); box-shadow: 0 6px 18px rgba(20, 32, 46, 0.12); }
+  .pitch .body { padding: 24px 26px; }
+  .pitch .tag { font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  .pitch h3 { margin-top: 8px; }
+  .pitch .call { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; font-size: 13.5px; }
+  .pitch .rating { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; padding: 3px 10px; border-radius: 4px; color: #fff; background: #2f6b4f; }
+  .pitch ul { margin: 14px 0 0; padding-left: 18px; color: var(--ink-soft); font-size: 14.5px; }
+  .pitch li + li { margin-top: 6px; }
+  .pitch li b { color: var(--ink); }
+  .pitch .result { margin-top: 14px; padding: 12px 14px; border-left: 3px solid #2f6b4f; background: rgba(47, 107, 79, 0.07); font-size: 14.5px; color: var(--ink); }
+  .pitch .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .act { font-family: inherit; font-size: 13.5px; font-weight: 600; line-height: 1.2; text-decoration: none; padding: 9px 14px; border-radius: 6px; border: 1px solid var(--ink); color: var(--ink); background: transparent; cursor: pointer; }
+  .act.primary { background: var(--ink); color: #fff; }
+  .pitch svg { display: block; width: 100%; height: auto; font: 15px -apple-system, "Segoe UI", Arial, sans-serif; fill: var(--ink-soft); }
+  .pitch svg .l { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+  .pitch svg .t { stroke: #2f6b4f; stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .pitch svg .v { stroke: var(--accent); stroke-width: 1; }
+  .pitch svg circle { fill: var(--accent); }
+  .pitch svg .a { fill: var(--ink); font-weight: 600; }
+  .disclaimer { font-size: 12.5px; margin-top: 14px; }
+  @media (max-width: 760px) { .pitch { grid-template-columns: 1fr; } .pitch .cover { border-right: 0; border-bottom: 1px solid var(--rule); } .pitch svg { font-size: 19px; } }
+  dialog.viewer { border: 0; padding: 0; margin: auto; background: transparent; width: min(1200px, 94vw); max-width: none; }
+  dialog.viewer::backdrop { background: rgba(10, 14, 20, 0.88); }
+  .viewer .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; background: #fff; border-radius: 6px; }
+  .viewer .slides::-webkit-scrollbar { display: none; }
+  .viewer .slides img { flex: 0 0 100%; width: 100%; height: auto; scroll-snap-align: center; display: block; }
+  .viewer .bar { display: flex; justify-content: space-between; align-items: center; color: #fff; font-size: 13px; padding-top: 10px; }
+  .viewer .bar span { display: flex; gap: 8px; }
+  .viewer .bar button { background: none; border: 1px solid rgba(255, 255, 255, 0.45); color: #fff; border-radius: 6px; padding: 7px 12px; cursor: pointer; font: inherit; }
+
   /* photography carousel: native horizontal scroll-snap, so swipe works on touch */
   .carousel { position: relative; }
   .carousel .track {
@@ -194,6 +228,7 @@
   <a href="#ventures">Ventures</a>
   <a href="#projects">Projects</a>
   <a href="#research">Research</a>
+  <a href="#pitches">Pitches</a>
   <a href="#speaking">Speaking</a>
   <a href="#writing">Writing</a>
   <a href="#photography">Photography</a>
@@ -461,6 +496,48 @@
   </div>
 </div></section>
 
+<section class="block" id="pitches"><div class="wrap">
+  <div class="label">Stock pitches</div>
+  <article class="pitch">
+    <div class="cover">
+      <button type="button" data-slides aria-label="Open the Rolls-Royce slides"><img src="pitches/rolls-royce/slide1.jpg" width="1920" height="1080" alt="Cover slide: Rolls-Royce Holdings plc, equity pitch, BUY, price target 1,500p" loading="lazy"></button>
+      <svg viewBox="0 0 640 210" role="img" aria-label="Rolls-Royce daily closing price from 1 October to 24 December 2026. It closed at 1,239p on 30 October, the day of the pitch, and at 1,500p on 24 December, level with the target.">
+        <line x1="8" x2="576" y1="28.6" y2="28.6" class="t"/><text x="582" y="32.6" class="a">1,500p</text><text x="300" y="22" text-anchor="middle">Target</text>
+        <polyline points="8.0,40.4 17.5,38.2 26.9,37.8 36.4,54.6 45.9,68.8 55.3,84.5 64.8,76.8 74.3,72.4 83.7,93.4 93.2,86.8 102.7,86.2 112.1,91.3 121.6,99.3 131.1,103.1 140.5,101.1 150.0,129.6 159.5,169.6 168.9,140.0 178.4,136.8 187.9,128.1 197.3,121.0 206.8,138.1 216.3,122.6 225.7,129.1 235.2,128.2 244.7,138.0 254.1,128.9 263.6,103.9 273.1,99.7 282.5,94.7 292.0,83.4 301.5,91.3 310.9,96.9 320.4,101.4 329.9,99.9 339.3,101.7 348.8,124.1 358.3,97.6 367.7,111.6 377.2,133.1 386.7,115.0 396.1,108.4 405.6,104.0 415.1,93.8 424.5,81.2 434.0,60.3 443.5,68.0 452.9,80.7 462.4,77.2 471.9,64.3 481.3,64.8 490.8,60.3 500.3,64.6 509.7,66.7 519.2,75.6 528.7,64.0 538.1,59.8 547.6,38.3 557.1,38.2 566.5,31.0 576.0,28.6" class="l"/>
+        <line x1="206.8" x2="206.8" y1="138.1" y2="176" class="v"/><circle cx="206.8" cy="138.1" r="4.5"/><text x="213.8" y="174" class="a">Pitched 30 Oct</text>
+        <circle cx="576.0" cy="28.6" r="4.5"/><text x="20.0" y="204" text-anchor="middle">Oct</text><text x="216.3" y="204" text-anchor="middle">Nov</text><text x="415.1" y="204" text-anchor="middle">Dec</text>
+      </svg>
+    </div>
+    <div class="body">
+      <span class="tag">UCL Asset Management · 30 October 2026</span>
+      <h3 class="serif">Rolls-Royce Holdings (LSE: RR.)</h3>
+      <div class="call"><span class="rating">BUY</span><span>Target <b>1,500p</b>, <b>+20%</b> from 1,251.8p</span></div>
+      <ul>
+        <li><b>The sell-off was overdone.</b> Shares had fallen 21% from their record, but most civil profit is paid per engine flying hour, not per spare part.</li>
+        <li><b>Targets looked conservative.</b> 2026 profit guidance was already about 95% of the 2028 target.</li>
+        <li><b>Cash was coming back.</b> £7-9bn of buybacks planned over 2026-28, with net cash on the balance sheet.</li>
+      </ul>
+      <p class="result"><b>Since then:</b> closed at 1,500p on 24 December 2026, reaching the 12-month target in about 8 weeks.</p>
+      <div class="actions"><button class="act primary" type="button" data-slides>View slides</button><a class="act" href="pitches/rolls-royce/rolls-royce-pitch-2026-10-30.pdf">Download PDF</a></div>
+    </div>
+  </article>
+  <p class="disclaimer">Student research for UCL Asset Management, not investment advice. The slides are as they stood on 30 October 2026. Chart shows daily closing prices, from Yahoo Finance.</p>
+  <dialog class="viewer" aria-label="Rolls-Royce pitch slides">
+    <div class="slides">
+      <img src="pitches/rolls-royce/slide1.jpg" width="1920" height="1080" alt="Rolls-Royce pitch, slide 1 of 9" loading="lazy">
+      <img src="pitches/rolls-royce/slide2.jpg" width="1920" height="1080" alt="Rolls-Royce pitch, slide 2 of 9" loading="lazy">
+      <img src="pitches/rolls-royce/slide3.jpg" width="1920" height="1080" alt="Rolls-Royce pitch, slide 3 of 9" loading="lazy">
+      <img src="pitches/rolls-royce/slide4.jpg" width="1920" height="1080" alt="Rolls-Royce pitch, slide 4 of 9" loading="lazy">
+      <img src="pitches/rolls-royce/slide5.jpg" width="1920" height="1080" alt="Rolls-Royce pitch, slide 5 of 9" loading="lazy">
+      <img src="pitches/rolls-royce/slide6.jpg" width="1920" height="1080" alt="Rolls-Royce pitch, slide 6 of 9" loading="lazy">
+      <img src="pitches/rolls-royce/slide7.jpg" width="1920" height="1080" alt="Rolls-Royce pitch, slide 7 of 9" loading="lazy">
+      <img src="pitches/rolls-royce/slide8.jpg" width="1920" height="1080" alt="Rolls-Royce pitch, slide 8 of 9" loading="lazy">
+      <img src="pitches/rolls-royce/slide9.jpg" width="1920" height="1080" alt="Rolls-Royce pitch, slide 9 of 9" loading="lazy">
+    </div>
+    <div class="bar"><b class="n">1 / 9</b><span><button type="button" data-p>Prev</button><button type="button" data-x>Next</button><button type="button" data-c>Close</button></span></div>
+  </dialog>
+</div></section>
+
 <section class="block" id="speaking"><div class="wrap">
   <div class="label">Speaking &amp; showcases</div>
   <div class="essay" style="padding-top:6px;">
@@ -531,7 +608,7 @@
 
   <div class="essay">
     <h3 class="serif">What GLP-1s did to the price of whey</h3>
-    <div class="meta">December 2026 · GLP-1s &amp; consumer health</div>
+    <div class="meta">October 2026 · GLP-1s &amp; consumer health</div>
     <p>GLP-1 drugs make people eat less, so they should be bad news for food
     companies, and mostly they are. A Cornell study found that US households cut
     their grocery spending by 5.3% within 6 months of starting one. Only a
@@ -541,25 +618,24 @@
     to eat more protein. 65% of them say they want more of it, against 48% of
     all US adults.</p>
     <p style="margin-top:10px;">A lot of that demand lands on whey, which is a
-    by-product of making cheese, so supply can't just be turned up. European
-    whey concentrate went from about €12,000 a tonne in autumn 2025 to a high of
-    €26,500 this year. By mid-November it had fallen 44%, as big buyers had
-    stockpiled, sports nutrition sales slowed and manufacturers switched to milk
-    protein. GLP-1s weren't the only cause, as the wider protein trend was
-    pushing the same way.</p>
+    by-product of making cheese, so supply can't just be turned up. US whey
+    concentrate went from about $5.70 a pound a year ago to around $13 this
+    summer. By 21 October it was back down to $9.20, as manufacturers had
+    stockpiled on the way up and then needed to buy less. GLP-1s weren't the
+    only cause, as the wider protein trend was pushing the same way.</p>
     <p style="margin-top:10px;">The part I find most interesting is who made
     money from it. BellRing, which owns Premier Protein, is about as direct a
-    bet on protein as you can buy. In its 2026 financial year sales grew 3.5%,
-    but adjusted EBITDA fell 40% to $289m, with higher input costs and lower
-    pricing both hurting margins. Being right about the demand wasn't enough, as
-    the cost of the ingredient went up with it.</p>
+    bet on protein as you can buy. In the quarter to June its sales grew 4%, but
+    adjusted EBITDA fell 35% to $78m, with higher input costs, freight and a
+    $10m inventory charge all hurting it. Being right about the demand wasn't
+    enough, as the cost of the ingredient went up with it.</p>
     <details><summary>Sources</summary>
       <p><a class="plain" href="https://news.cornell.edu/stories/2025/12/ozempic-changing-foods-americans-buy" target="_blank" rel="noopener">Cornell Chronicle</a>
       on Hristakeva and Liaukonyte, Journal of Marketing Research, December 2025;
       <a class="plain" href="https://doi.org/10.1111/dom.16275" target="_blank" rel="noopener">Look et al., Diabetes, Obesity and Metabolism</a>, 2025 (via PubMed);
       <a class="plain" href="https://www.fooddive.com/news/protein-demand-us-circana/829589/" target="_blank" rel="noopener">Circana, via Food Dive</a>, 2026;
-      <a class="plain" href="https://www.nordiclifesystems.com/insights/whey-protein-price-2026/" target="_blank" rel="noopener">Expana WPC80 benchmark, via Nordic Life Systems</a>, December 2026;
-      <a class="plain" href="https://bellring.com/news/bellring-brands-reports-results-fourth-quarter-and-fiscal-year-6" target="_blank" rel="noopener">BellRing Brands FY2026 results</a>, 18 November 2026.</p>
+      <a class="plain" href="https://dairynews.today/global/news/us_wpc_80_falls_to_9_20_lb_as_protein_demand_stays_strong_1886196.html" target="_blank" rel="noopener">US WPC80 price at 21 October 2026, via Dairy News</a>;
+      <a class="plain" href="https://bellring.com/news/bellring-brands-reports-results-third-quarter-fiscal-year-2026" target="_blank" rel="noopener">BellRing Brands Q3 FY2026 results</a>, 4 August 2026.</p>
     </details>
   </div>
 
@@ -695,6 +771,27 @@
       if (d && typeof d.count === 'number' && d.count >= 150) el.textContent = (Math.floor(d.count / 10) * 10).toLocaleString('en-GB') + '+';
     })
     .catch(function () {});
+})();
+
+// Slide viewer for the stock pitch
+(function () {
+  var d = document.querySelector('dialog.viewer');
+  if (!d || !d.showModal) return;
+  var t = d.querySelector('.slides'), n = t.children.length, label = d.querySelector('.n');
+  function at() { return Math.round(t.scrollLeft / t.clientWidth); }
+  function go(i) { t.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * t.clientWidth, behavior: 'smooth' }); }
+  t.addEventListener('scroll', function () { if (t.clientWidth) label.textContent = (at() + 1) + ' / ' + n; });
+  document.querySelectorAll('[data-slides]').forEach(function (b) {
+    b.addEventListener('click', function () { d.showModal(); t.scrollLeft = 0; });
+  });
+  d.querySelector('[data-p]').onclick = function () { go(at() - 1); };
+  d.querySelector('[data-x]').onclick = function () { go(at() + 1); };
+  d.querySelector('[data-c]').onclick = function () { d.close(); };
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+  d.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(at() + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(at() - 1); }
+  });
 })();
 </script>
 
